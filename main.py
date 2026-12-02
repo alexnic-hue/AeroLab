@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from drafter import *
 
+
 # -----------------------------
 # WEBSITE RELEASE SETTINGS
 # -----------------------------
@@ -9,24 +10,63 @@ from drafter import *
 set_website_title("AeroLab Aircraft Designer")
 
 set_site_information(
-    author="AeroLab Project",
+    author="Alex Nichols",
     description=(
-        "An educational aircraft design application that lets users "
-        "enter aircraft measurements, estimate performance, and "
-        "compare saved aircraft designs."
+        "AeroLab is an educational aircraft design application. "
+        "Users can create hypothetical aircraft, explore simplified "
+        "aerodynamic calculations, save designs, and compare results."
     ),
-    sources="Drafter documentation and introductory aircraft design concepts.",
-    planning="AeroLab project planning and user-testing feedback.",
-    links=["https://github.com/alexnic-hue/AeroLab"]
+    sources=(
+        "Aircraft design concepts and the AeroLab project planning "
+        "document."
+    ),
+    planning=(
+        "The project planning document describes the goal of "
+        "constructing hypothetical aircraft and learning how "
+        "aerodynamics affects their performance."
+    ),
+    links=[
+        "https://github.com/alexnic-hue/AeroLab"
+    ]
 )
 
-# Keep the original aircraft background image.
-# Put aircraft-background.jpg in the same folder as main.py.
+# Make sure this exact image file exists in the repository root,
+# beside main.py. The filename and capitalization must match.
 add_website_file("aircraft-background.jpg")
 
 set_website_framed(False)
 hide_debug_information()
 
+
+# -----------------------------
+# PAGE BACKGROUND CSS
+# -----------------------------
+
+css = """
+body {
+    background-image:
+        linear-gradient(
+            rgba(235, 245, 252, 0.78),
+            rgba(235, 245, 252, 0.88)
+        ),
+        url("aircraft-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #172536;
+}
+
+p {
+    color: #172536;
+    line-height: 1.4;
+}
+
+h1, h2, h3 {
+    color: #172536;
+}
+"""
 
 # -----------------------------
 # DATA CLASSES
