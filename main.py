@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from drafter import *
 
 
+
 # -----------------------------
 # WEBSITE RELEASE SETTINGS
 # -----------------------------
@@ -17,8 +18,8 @@ set_site_information(
         "aerodynamic calculations, save designs, and compare results."
     ),
     sources=(
-        "Aircraft design concepts and the AeroLab project planning "
-        "document."
+        "Aircraft design concepts and the AeroLab project "
+        "planning document."
     ),
     planning=(
         "The project planning document describes the goal of "
@@ -30,12 +31,44 @@ set_site_information(
     ]
 )
 
-# Make sure this exact image file exists in the repository root,
-# beside main.py. The filename and capitalization must match.
+# Include the background image and project video in the deployed site.
+# Both files must be in the same folder as main.py.
 add_website_file("aircraft-background.jpg")
+add_website_file("CS1 Video.mp4")
 
 set_website_framed(False)
 hide_debug_information()
+
+
+# -----------------------------
+# PAGE BACKGROUND CSS
+# -----------------------------
+
+css = """
+body {
+    background-image:
+        linear-gradient(
+            rgba(235, 245, 252, 0.78),
+            rgba(235, 245, 252, 0.88)
+        ),
+        url("aircraft-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: #172536;
+}
+
+p {
+    color: #172536;
+    line-height: 1.4;
+}
+
+h1, h2, h3 {
+    color: #172536;
+}
+"""
 
 
 # -----------------------------
